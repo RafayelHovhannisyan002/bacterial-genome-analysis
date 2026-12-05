@@ -23,7 +23,7 @@ def main():
     rows = []
     for name, accession in organisms.items():
         folder = Path('data/ncbi_dataset/data') / accession
-        files = list(folder.glob('*_genomic.fna'))
+        files = list(folder.glob('GCF_*_genomic.fna'))
         if len(files) != 1:
             raise FileNotFoundError(f'Expected one genomic FASTA in {folder}. See data/README.md.')
         rows.append({'organism': name, 'accession': accession, **analyze_genome(files[0])})
